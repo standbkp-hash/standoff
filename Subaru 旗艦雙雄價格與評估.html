@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subaru 購車評估指南：Forester vs. Outback</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        'page-bg': '#FAF8F5',
+                        'card-bg': '#FFFFFF',
+                        'text-main': '#2D3748',
+                        'text-muted': '#718096',
+                        'subaru-blue': '#1A365D',
+                        'forester-green': '#2F855A',
+                        'outback-brown': '#7B341E',
+                        'accent-gold': '#D69E2E',
+                        'price-new': '#3182CE',
+                        'price-used': '#A0AEC0'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #FAF8F5; color: #2D3748; -webkit-font-smoothing: antialiased; }
+        .chart-container { position: relative; width: 100%; max-width: 800px; margin-left: auto; margin-right: auto; height: 350px; max-height: 400px; }
+        @media (max-width: 640px) { .chart-container { height: 300px; } }
+        .nav-link { transition: all 0.3s ease; }
+        .nav-link.active { color: #1A365D; border-bottom: 2px solid #1A365D; font-weight: 700; }
+        .glass-header { background: rgba(250, 248, 245, 0.9); backdrop-filter: blur(10px); }
+        .tab-btn { transition: all 0.2s ease; }
+        .tab-btn.active { background-color: #1A365D; color: white; border-color: #1A365D; }
+    </style>
+</head>
+<body class="font-sans antialiased text-text-main">
+
+    <nav class="fixed w-full z-50 glass-header border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-subaru-blue">🚙 日本購車指南</span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#overview" class="nav-link active text-sm text-text-muted hover:text-subaru-blue px-1 py-2">定位解析</a>
+                    <a href="#specs" class="nav-link text-sm text-text-muted hover:text-subaru-blue px-1 py-2">規格數據</a>
+                    <a href="#market" class="nav-link text-sm text-text-muted hover:text-subaru-blue px-1 py-2">價格與市場</a>
+                    <a href="#costs" class="nav-link text-sm text-text-muted hover:text-subaru-blue px-1 py-2">養車成本</a>
+                    <a href="#decision" class="nav-link text-sm text-text-muted hover:text-subaru-blue px-1 py-2">決策建議</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pt-24 pb-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <header class="text-center mb-16">
+            <h1 class="text-3xl md:text-5xl font-bold text-subaru-blue mb-4 leading-tight">Subaru 旗艦雙雄價格與評估</h1>
+            <p class="text-lg md:text-xl text-text-muted max-w-3xl mx-auto">
+                分析日本市場 2026 大改款 Forester 與 Outback 的價格落點。結合新車售價與 4 年內優質中古車行情，協助您找出預算內的最優解。
+            </p>
+        </header>
+
+        <section id="overview" class="mb-20 scroll-mt-24">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-subaru-blue border-l-4 border-accent-gold pl-3 mb-4">一、 車型定位與精神</h2>
+                <p class="text-text-muted leading-relaxed">
+                    Forester 代表「冒險與科技的平衡」，適合日常通勤與多樣化的路面挑戰；Outback 則是「品味與遠行的旗艦」，更強調長途乘坐的尊榮感。
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-card-bg rounded-2xl p-8 shadow-sm border border-gray-100">
+                    <h3 class="text-2xl font-bold text-center text-forester-green mb-4">Forester (第六代)</h3>
+                    <p class="text-text-muted text-sm mb-6">重點：S:HEV 強油電、極佳視野、最新 EyeSight 三鏡頭。</p>
+                </div>
+                <div class="bg-card-bg rounded-2xl p-8 shadow-sm border border-gray-100">
+                    <h3 class="text-2xl font-bold text-center text-outback-brown mb-4">Outback (現行)</h3>
+                    <p class="text-text-muted text-sm mb-6">重點：豪華內裝、1.8L 渦輪線性輸出、EyeSight X 放手駕駛。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="market" class="mb-20 scroll-mt-24">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-subaru-blue border-l-4 border-accent-gold pl-3 mb-4">二、 價格分析 (2026 日本行情)</h2>
+                <p class="text-text-muted leading-relaxed">
+                    日本市場的價格體系非常穩定，但「新車」與「4 年內中古車」之間存在明顯的價差。大改款後的 Forester 由於搭載強油電系統，新車入手門檻較高；而 Outback 則因為正值產品末期，中古市場（如 U-Car 試乘車）的性價比極高。
+                </p>
+            </div>
+
+            <div class="bg-card-bg rounded-2xl p-6 md:p-10 shadow-sm border border-gray-100 mb-8">
+                <h3 class="text-xl font-bold text-gray-800 mb-6 text-center">新車 vs. 四年內中古車價格區間 (萬日圓)</h3>
+                <div class="chart-container">
+                    <canvas id="priceChart"></canvas>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10 border-t border-gray-100 pt-8">
+                    <div>
+                        <h4 class="font-bold text-subaru-blue mb-2">💰 Forester 價格趨勢</h4>
+                        <ul class="text-sm text-text-muted space-y-2">
+                            <li>• <strong>新車：</strong> 約 350-460 萬。S:HEV 頂規車型突破 450 萬。</li>
+                            <li>• <strong>中古 (4年內)：</strong> 2022-2025 年式行情約 220-350 萬。</li>
+                            <li>• <strong>分析：</strong> 由於大改款甫上市，舊款 (SK系) 中古行情正處於甜蜜點，適合預算型買家。</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-subaru-blue mb-2">💎 Outback 價格趨勢</h4>
+                        <ul class="text-sm text-text-muted space-y-2">
+                            <li>• <strong>新車：</strong> 約 425-480 萬。末代 Black Selection 配備最滿。</li>
+                            <li>• <strong>中古 (4年內)：</strong> 2021-2025 年式行情約 330-440 萬。</li>
+                            <li>• <strong>分析：</strong> 折舊相對穩定。由於 Outback 屬於旗艦定位，四年內車況極佳的中古車通常僅比新車便宜約 15-20%。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="costs" class="mb-20 scroll-mt-24">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-subaru-blue border-l-4 border-accent-gold pl-3 mb-4">三、 年度持車成本對比</h2>
+                <div class="chart-container">
+                    <canvas id="costChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="decision" class="mb-20 scroll-mt-24">
+            <div class="mb-8 text-center">
+                <h2 class="text-2xl font-bold text-subaru-blue mb-4">四、 預算與需求決策建議</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-4xl mx-auto" id="quiz-buttons">
+                    <button class="tab-btn border-2 border-gray-200 rounded-xl py-4 px-6 text-lg font-medium text-gray-600 hover:border-subaru-blue hover:text-subaru-blue" data-result="budget-smart">
+                        📉 預算優先：250萬-300萬日圓
+                    </button>
+                    <button class="tab-btn border-2 border-gray-200 rounded-xl py-4 px-6 text-lg font-medium text-gray-600 hover:border-subaru-blue hover:text-subaru-blue" data-result="tech-lover">
+                        🧬 科技優先：450萬日圓以上
+                    </button>
+                    <button class="tab-btn border-2 border-gray-200 rounded-xl py-4 px-6 text-lg font-medium text-gray-600 hover:border-subaru-blue hover:text-subaru-blue" data-result="family-luxury">
+                        🛋️ 舒適優先：質感與巡航穩定
+                    </button>
+                    <button class="tab-btn border-2 border-gray-200 rounded-xl py-4 px-6 text-lg font-medium text-gray-600 hover:border-subaru-blue hover:text-subaru-blue" data-result="city-daily">
+                        🚦 市區優先：節能與好停車
+                    </button>
+                </div>
+            </div>
+
+            <div id="result-container" class="hidden opacity-0 transition-opacity duration-500 bg-white rounded-2xl p-8 shadow-sm border border-gray-100 max-w-4xl mx-auto">
+                <h4 class="text-2xl font-bold mb-4" id="result-title">推薦方案</h4>
+                <p class="text-gray-700 leading-relaxed text-lg mb-6" id="result-desc"></p>
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <h5 class="font-bold text-subaru-blue mb-2">💡 價格專家建議：</h5>
+                    <p class="text-sm text-text-muted" id="result-advice"></p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const priceCtx = document.getElementById('priceChart').getContext('2d');
+        new Chart(priceCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Forester', 'Outback'],
+                datasets: [
+                    {
+                        label: '四年內中古車行情區間',
+                        data: [[220, 350], [330, 440]],
+                        backgroundColor: 'rgba(160, 174, 192, 0.6)',
+                        borderColor: '#A0AEC0',
+                        borderWidth: 1,
+                        borderRadius: 8
+                    },
+                    {
+                        label: '新車建議售價區間',
+                        data: [[350, 460], [425, 480]],
+                        backgroundColor: 'rgba(49, 130, 206, 0.8)',
+                        borderColor: '#3182CE',
+                        borderWidth: 1,
+                        borderRadius: 8
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.raw[0] + ' - ' + context.raw[1] + ' 萬日圓';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: { beginAtZero: false, min: 200, title: { display: true, text: '萬日圓' } }
+                }
+            }
+        });
+
+        const costCtx = document.getElementById('costChart').getContext('2d');
+        new Chart(costCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Forester (S:HEV)', 'Outback (1.8T)'],
+                datasets: [
+                    { label: '自動車稅', data: [3.6, 3.6], backgroundColor: '#4A5568' },
+                    { label: '年度油資 (10,000km)', data: [8.5, 12.5], backgroundColor: '#3182CE' }
+                ]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true }, y: { stacked: true } } }
+        });
+
+        const decisionData = {
+            'budget-smart': {
+                title: '推薦：四年內 Forester 中古車 (SK系)',
+                desc: '若您的預算在 300 萬日圓以內，選擇四年內的 Forester 中古車是極佳方案。您可以用約 250-280 萬買到里程低、配備豐富的頂規車型，其保值率高且稅金負擔與新車無異。',
+                advice: '在日本購車，建議鎖定「認定 U-Car」且車齡 2-3 年的物件，通常能省下新車 30% 以上的開銷。'
+            },
+            'tech-lover': {
+                title: '推薦：大改款 Forester 新車 (S:HEV)',
+                desc: '如果您預算充足且追求最新科技，直接入主大改款 Forester S:HEV 是唯一選擇。最新的強油電系統與三鏡頭 EyeSight 提供現行款無法比擬的安靜與安全感。',
+                advice: '新車通常享有較多政府節能補貼，請務必與業代確認環境性能割的減免額度。'
+            },
+            'family-luxury': {
+                title: '推薦：Outback (新車或準新車)',
+                desc: '重視舒適度與空間質感的買家，Outback 是不二之選。Outback 在日本的中古行情非常穩定（跌幅慢），因此買新車或是一年內的試乘車（U-Car）最划算，能享受最長保固。',
+                advice: 'Outback 末代版本如 Black Selection 已將多項昂貴選配標配化，實際價值比帳面車價更高。'
+            },
+            'city-daily': {
+                title: '推薦：大改款 Forester (S:HEV)',
+                desc: '市區代步頻率高的買家，Forester 的油電系統能大幅降低頻繁起步的油耗。同時其視野優勢與較短車長，讓您在狹小的日本停車場也能游刃有餘。',
+                advice: '油電車型在市區低速運作安靜，對家中有幼兒或長輩的接送需求非常友善。'
+            }
+        };
+
+        const buttons = document.querySelectorAll('.tab-btn');
+        const container = document.getElementById('result-container');
+        const title = document.getElementById('result-title');
+        const desc = document.getElementById('result-desc');
+        const advice = document.getElementById('result-advice');
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                buttons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const data = decisionData[btn.dataset.result];
+                container.classList.remove('hidden');
+                setTimeout(() => container.classList.add('opacity-100'), 50);
+                title.textContent = data.title;
+                desc.textContent = data.desc;
+                advice.textContent = data.advice;
+            });
+        });
+    </script>
+</body>
+</html>
